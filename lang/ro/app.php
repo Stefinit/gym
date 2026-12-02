@@ -1,0 +1,110 @@
+<?php
+
+return [
+    // Generic
+    'kg' => 'kg',
+    'reps' => 'repetări',
+    'rounds' => 'runde',
+    'seconds' => 'secunde',
+    'volume' => 'Volum',
+    'no_data' => 'Nu există date încă.',
+    'previous' => 'Data trecută',
+    'none_yet' => '—',
+
+    // Resources (labels)
+    'muscle_group' => 'Grupă musculară',
+    'muscle_groups' => 'Grupe musculare',
+    'exercise' => 'Exercițiu',
+    'exercises' => 'Exerciții',
+    'workout' => 'Antrenament',
+    'workouts' => 'Antrenamente',
+    'template' => 'Șablon',
+    'templates' => 'Șabloane',
+
+    // Exercise fields
+    'name' => 'Denumire',
+    'description' => 'Descriere',
+    'equipment' => 'Echipament',
+    'measurement' => 'Mod de măsurare',
+    'weight_increment' => 'Pas greutate (kg)',
+    'is_unilateral' => 'Unilateral (pe fiecare parte)',
+    'video_url' => 'Link video',
+    'notes' => 'Observații',
+    'is_active' => 'Activ',
+    'color' => 'Culoare',
+    'sort_order' => 'Ordine',
+    'secondary_muscles' => 'Mușchi secundari',
+
+    // Workout fields
+    'date' => 'Data',
+    'started_at' => 'Început la',
+    'finished_at' => 'Terminat la',
+    'status' => 'Stare',
+    'feeling' => 'Cum te-ai simțit',
+    'energy' => 'Energie',
+    'body_weight' => 'Greutate corporală (kg)',
+    'duration' => 'Durată',
+    'blocks' => 'Blocuri',
+    'target_reps' => 'Repetări țintă',
+    'target_weight' => 'Greutate țintă (kg)',
+    'planned_rounds' => 'Runde planificate',
+    'rest_seconds' => 'Pauză (secunde)',
+    'rpe' => 'Cât de greu a fost (RPE)',
+    'warmup' => 'Încălzire',
+    'set' => 'Serie',
+
+    // Profile
+    'profile' => 'Profilul meu',
+    'height_cm' => 'Înălțime (cm)',
+    'birth_year' => 'Anul nașterii',
+    'goal' => 'Obiectiv',
+    'experience_notes' => 'Note (accidentări, limitări)',
+    'password' => 'Parolă',
+    'new_password' => 'Parolă nouă',
+    'new_password_confirmation' => 'Confirmă parola nouă',
+    'leave_blank_password' => 'Lasă gol pentru a păstra parola actuală.',
+    'saved' => 'Salvat.',
+
+    // Active workout
+    'active_workout' => 'Antrenament activ',
+    'start_workout' => 'Începe antrenament',
+    'finish_workout' => 'Termină antrenamentul',
+    'empty_structure' => 'Structură implicită',
+    'from_template' => 'Dintr-un șablon',
+    'from_ai' => 'Din ultimul plan AI',
+    'repeat_last' => 'Repetă ultimul antrenament',
+    'add_round' => '+ rundă',
+    'copy_previous_round' => 'Copiază runda anterioară',
+    'rest_timer' => 'Pauză',
+    'save_as_template' => 'Salvează ca șablon',
+    'resume_workout' => 'Continuă antrenamentul',
+    'try_weight' => 'Încearcă :weight kg',
+    'congrats_pr' => 'Record personal nou! 🎉',
+
+    // AI
+    'ai_thinking' => 'Antrenorul analizează…',
+    'ai_disabled' => 'Antrenorul AI nu este configurat. Adaugă ANTHROPIC_API_KEY în .env pentru a activa recomandările.',
+    'ai_start_this' => 'Începe acest antrenament',
+    'ask_coach' => 'Întreabă antrenorul',
+    'ai_history' => 'Istoric AI',
+    'weekly_report' => 'Raport săptămânal',
+    'next_workout' => 'Recomandare pentru următorul antrenament',
+    'progression' => 'Când să crești greutatea',
+    'cost_estimate' => 'Cost estimat',
+    'tokens' => 'Tokeni',
+
+    // Dashboard
+    'this_week' => 'Săptămâna aceasta',
+    'this_month' => 'Luna aceasta',
+    'streak' => 'Serie (săptămâni active)',
+    'volume_vs_last_week' => 'Volum vs. săptămâna trecută',
+    'neglected_groups' => 'Grupe neglijate',
+    'weekly_volume_by_group' => 'Volum săptămânal pe grupă musculară',
+    'training_calendar' => 'Calendar antrenamente',
+    'latest_prs' => 'Ultimele recorduri',
+    'latest_ai' => 'Ultima recomandare AI',
+    'comparison' => 'Stefan vs. Nicoleta',
+
+    // Export
+    'export_csv' => 'Exportă CSV',
+];
