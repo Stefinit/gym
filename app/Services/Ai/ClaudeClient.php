@@ -54,7 +54,15 @@ class ClaudeClient
                 'body' => $response->json(),
             ]);
 
-            throw new RuntimeException('Anthropic API error: HTTP '.$response->status());
+            // Surface the API's own explanation (e.g. low credit balance,
+            // invalid model) instead of a bare status code.
+            $apiMessage = $response->json('error.message');
+
+            throw new RuntimeException(
+                $apiMessage
+                    ? 'Anthropic API (HTTP '.$response->status().'): '.$apiMessage
+                    : 'Anthropic API error: HTTP '.$response->status()
+            );
         }
 
         return $this->parse($response);
