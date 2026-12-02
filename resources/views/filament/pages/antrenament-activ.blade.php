@@ -85,7 +85,7 @@
                                                     <button type="button" @click="open = false"
                                                             class="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-gray-500 dark:text-gray-300">Închide</button>
                                                 </div>
-                                                <div class="flex-1 overflow-y-auto overscroll-contain p-1">
+                                                <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-1">
                                                     <template x-for="group in groups()" :key="group.name">
                                                         <div>
                                                             <div class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400" x-text="group.name"></div>
