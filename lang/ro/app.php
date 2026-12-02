@@ -103,6 +103,8 @@ return [
     'training_calendar' => 'Calendar antrenamente',
     'latest_prs' => 'Ultimele recorduri',
     'technique' => 'Tehnică & aparat',
+    'exercise_image' => 'Imagine (aparat / execuție)',
+    'exercise_image_hint' => 'Opțional. Dacă încarci o poză, aceasta înlocuiește diagrama generată.',
     'latest_ai' => 'Ultima recomandare AI',
     'comparison' => 'Stefan vs. Nicoleta',
 

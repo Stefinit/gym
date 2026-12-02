@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Exercises\Schemas;
 use App\Enums\Equipment;
 use App\Enums\Measurement;
 use App\Models\MuscleGroup;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -61,6 +62,15 @@ class ExerciseForm
                 Section::make()
                     ->columns(1)
                     ->components([
+                        FileUpload::make('image_path')
+                            ->label(__('app.exercise_image'))
+                            ->helperText(__('app.exercise_image_hint'))
+                            ->image()
+                            ->imageEditor()
+                            ->disk('public')
+                            ->directory('exercises')
+                            ->visibility('public')
+                            ->maxSize(5120),
                         TextInput::make('video_url')
                             ->label(__('app.video_url'))
                             ->url()

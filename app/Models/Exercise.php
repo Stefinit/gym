@@ -30,6 +30,7 @@ class Exercise extends Model
         'technique',
         'technique_svg',
         'technique_generated_at',
+        'image_path',
         'is_active',
     ];
 

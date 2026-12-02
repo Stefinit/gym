@@ -30,12 +30,13 @@ class ExerciseInfolist
                     ]),
                 Section::make(__('app.technique'))
                     ->icon('heroicon-o-sparkles')
-                    ->visible(fn ($record) => filled($record->technique) || filled($record->technique_svg))
+                    ->visible(fn ($record) => filled($record->technique) || filled($record->technique_svg) || filled($record->image_path))
                     ->components([
                         ViewEntry::make('technique_view')
                             ->hiddenLabel()
                             ->view('filament.infolists.exercise-technique')
                             ->state(fn ($record) => [
+                                'image' => $record->image_path ? route('exercise.image', $record) : null,
                                 'svg' => $record->techniqueSvgSafe(),
                                 'cues' => $record->technique,
                                 'generated_at' => $record->technique_generated_at,
