@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\WorkoutExerciseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class WorkoutExercise extends Model
 {
-    /** @use HasFactory<\Database\Factories\WorkoutExerciseFactory> */
+    /** @use HasFactory<WorkoutExerciseFactory> */
     use HasFactory;
 
     protected $fillable = [

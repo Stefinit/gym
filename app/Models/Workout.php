@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\WorkoutStatus;
+use Database\Factories\WorkoutFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class Workout extends Model
 {
-    /** @use HasFactory<\Database\Factories\WorkoutFactory> */
+    /** @use HasFactory<WorkoutFactory> */
     use HasFactory;
 
     protected $fillable = [
