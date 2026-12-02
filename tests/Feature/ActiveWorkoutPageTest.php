@@ -66,3 +66,24 @@ it('logs a set and autosaves, then completes it', function () {
         ->and((float) $set->weight_kg)->toBe(25.0)
         ->and($set->completed)->toBeTrue();
 });
+
+it('finishes the workout through the page action and returns to the start screen', function () {
+    $exercise = Exercise::factory()->create();
+
+    $component = Livewire::test(AntrenamentActiv::class)->call('startEmpty');
+    $workout = $this->user->workouts()->where('status', 'in_progress')->first();
+    $block = $workout->blocks->first();
+
+    $component->call('addExerciseSlot', $block->id);
+    $we = WorkoutExercise::where('workout_block_id', $block->id)->first();
+    $component->call('selectExercise', $we->id, $exercise->id)->call('addRound', $we->id);
+    $set = $we->sets()->first();
+    $component->set("sets.{$set->id}.reps", 10)->set("sets.{$set->id}.weight", 30)->call('completeSet', $set->id);
+
+    $component->callAction('finish', ['feeling' => 5, 'energy' => 4, 'body_weight_kg' => 71])
+        ->assertSet('workoutId', null);
+
+    $workout->refresh();
+    expect($workout->status->value)->toBe('completed')
+        ->and((float) $workout->body_weight_kg)->toBe(71.0);
+});

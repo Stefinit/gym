@@ -2,7 +2,6 @@
 
 namespace App\Filament\Pages;
 
-use App\Filament\Resources\Workouts\WorkoutResource;
 use App\Models\AiRecommendation;
 use App\Models\Exercise;
 use App\Models\ExerciseSet;
@@ -327,8 +326,7 @@ class AntrenamentActiv extends Page
                     $this->workoutId = null;
                     $this->sets = [];
                     $this->slot = [];
-
-                    return redirect(WorkoutResource::getUrl('index'));
+                    unset($this->workout);
                 }),
 
             Action::make('saveTemplate')
