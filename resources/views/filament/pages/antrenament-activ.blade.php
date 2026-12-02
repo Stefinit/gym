@@ -69,35 +69,39 @@
                             @php($ex = $we->exercise)
                             <div class="p-4 space-y-2">
                                 <div class="flex items-start gap-2">
-                                    <div class="relative flex-1" x-data="exercisePicker({{ $we->id }}, @js($ex?->name))">
+                                    <div class="relative flex-1" x-data="exercisePicker({{ $we->id }}, @js($ex?->name))"
+                                         @click.outside="open = false" @keydown.escape.window="open = false">
                                         <button type="button" @click="toggle()"
                                                 class="flex w-full items-center justify-between gap-2 rounded-lg border border-gray-300 dark:border-white/10 bg-white text-gray-900 dark:bg-gray-800 dark:text-white px-3 py-2 text-left text-sm">
                                             <span x-text="label || '— alege exercițiu —'" :class="label ? '' : 'text-gray-400'"></span>
                                             <span class="shrink-0 opacity-50" x-text="open ? '▲' : '▼'"></span>
                                         </button>
-                                        <div x-show="open" x-cloak x-transition.opacity
-                                             class="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/50 sm:flex sm:items-center sm:justify-center sm:p-4"
-                                             @click.self="open = false" @keydown.escape.window="open = false">
-                                            <div class="min-h-full w-full bg-white shadow-xl dark:bg-gray-800 sm:min-h-0 sm:max-h-[80vh] sm:max-w-md sm:overflow-hidden sm:rounded-2xl"
-                                                 @click.stop>
+
+                                        {{-- Desktop: simple anchored dropdown with search --}}
+                                        <div x-show="open" x-cloak
+                                             class="absolute left-0 right-0 top-full z-50 mt-1 hidden overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xl dark:border-white/10 dark:bg-gray-800 sm:block">
+                                            <div class="border-b border-gray-200 p-2 dark:border-white/10">
+                                                <input x-model="search" x-ref="searchDesktop" type="text" placeholder="Caută exercițiu…"
+                                                       class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:ring-0 dark:border-white/10 dark:bg-gray-900 dark:text-white">
+                                            </div>
+                                            <div class="max-h-72 overflow-y-auto overscroll-contain p-1">
+                                                @include('filament.pages.partials.exercise-options')
+                                            </div>
+                                        </div>
+
+                                        {{-- Mobile: full-screen sheet --}}
+                                        <div x-show="open" x-cloak
+                                             class="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/50 sm:hidden"
+                                             @click.self="open = false">
+                                            <div class="min-h-full w-full bg-white dark:bg-gray-800">
                                                 <div class="sticky top-0 z-10 flex items-center gap-2 border-b border-gray-200 bg-white p-3 dark:border-white/10 dark:bg-gray-800">
-                                                    <input x-model="search" x-ref="search" type="text" placeholder="Caută exercițiu…"
+                                                    <input x-model="search" x-ref="searchMobile" type="text" placeholder="Caută exercițiu…"
                                                            class="flex-1 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 focus:ring-0 dark:border-white/10 dark:bg-gray-900 dark:text-white">
                                                     <button type="button" @click="open = false"
                                                             class="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-gray-500 dark:text-gray-300">Închide</button>
                                                 </div>
-                                                <div class="p-1 sm:max-h-[calc(80vh-69px)] sm:overflow-y-auto sm:overscroll-contain">
-                                                    <template x-for="group in groups()" :key="group.name">
-                                                        <div>
-                                                            <div class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400" x-text="group.name"></div>
-                                                            <template x-for="opt in group.items" :key="opt.id">
-                                                                <button type="button" @click="pick(opt)"
-                                                                        class="block w-full rounded-lg px-3 py-3 text-left text-sm text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-white/10"
-                                                                        x-text="opt.name"></button>
-                                                            </template>
-                                                        </div>
-                                                    </template>
-                                                    <div x-show="!groups().length" class="px-3 py-6 text-center text-sm text-gray-400">Niciun rezultat</div>
+                                                <div class="p-1">
+                                                    @include('filament.pages.partials.exercise-options')
                                                 </div>
                                             </div>
                                         </div>
@@ -198,7 +202,14 @@
                         this.open = !this.open;
                         if (this.open) {
                             this.search = '';
-                            this.$nextTick(() => this.$refs.search && this.$refs.search.focus());
+                            this.$nextTick(() => {
+                                // Focus whichever search input is currently visible
+                                // (offsetParent is null for the hidden variant).
+                                const el = (this.$refs.searchMobile && this.$refs.searchMobile.offsetParent !== null)
+                                    ? this.$refs.searchMobile
+                                    : this.$refs.searchDesktop;
+                                el && el.focus();
+                            });
                         }
                     },
                     filtered() {
