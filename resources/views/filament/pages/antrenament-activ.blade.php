@@ -75,22 +75,29 @@
                                             <span x-text="label || '— alege exercițiu —'" :class="label ? '' : 'text-gray-400'"></span>
                                             <span class="shrink-0 opacity-50" x-text="open ? '▲' : '▼'"></span>
                                         </button>
-                                        <div x-show="open" x-cloak x-transition.opacity @click.outside="open = false"
-                                             class="absolute z-30 mt-1 w-full overflow-hidden rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-gray-800 shadow-xl">
-                                            <input x-model="search" x-ref="search" type="text" placeholder="Caută exercițiu…"
-                                                   class="w-full border-0 border-b border-gray-200 dark:border-white/10 bg-transparent px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-0">
-                                            <div class="max-h-64 overflow-y-auto py-1">
-                                                <template x-for="group in groups()" :key="group.name">
-                                                    <div>
-                                                        <div class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400" x-text="group.name"></div>
-                                                        <template x-for="opt in group.items" :key="opt.id">
-                                                            <button type="button" @click="pick(opt)"
-                                                                    class="block w-full px-3 py-2 text-left text-sm text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-white/10"
-                                                                    x-text="opt.name"></button>
-                                                        </template>
-                                                    </div>
-                                                </template>
-                                                <div x-show="!groups().length" class="px-3 py-3 text-sm text-gray-400">Niciun rezultat</div>
+                                        <div x-show="open" x-cloak x-transition.opacity
+                                             class="fixed inset-0 z-50 flex flex-col bg-black/50 sm:items-center sm:justify-center sm:p-4"
+                                             @click.self="open = false" @keydown.escape.window="open = false">
+                                            <div class="flex h-full w-full flex-col bg-white shadow-xl dark:bg-gray-800 sm:h-auto sm:max-h-[80vh] sm:max-w-md sm:rounded-2xl">
+                                                <div class="flex items-center gap-2 border-b border-gray-200 p-3 dark:border-white/10">
+                                                    <input x-model="search" x-ref="search" type="text" placeholder="Caută exercițiu…"
+                                                           class="flex-1 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 focus:ring-0 dark:border-white/10 dark:bg-gray-900 dark:text-white">
+                                                    <button type="button" @click="open = false"
+                                                            class="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-gray-500 dark:text-gray-300">Închide</button>
+                                                </div>
+                                                <div class="flex-1 overflow-y-auto overscroll-contain p-1">
+                                                    <template x-for="group in groups()" :key="group.name">
+                                                        <div>
+                                                            <div class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400" x-text="group.name"></div>
+                                                            <template x-for="opt in group.items" :key="opt.id">
+                                                                <button type="button" @click="pick(opt)"
+                                                                        class="block w-full rounded-lg px-3 py-3 text-left text-sm text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-white/10"
+                                                                        x-text="opt.name"></button>
+                                                            </template>
+                                                        </div>
+                                                    </template>
+                                                    <div x-show="!groups().length" class="px-3 py-6 text-center text-sm text-gray-400">Niciun rezultat</div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
