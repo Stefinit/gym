@@ -3,7 +3,7 @@
         <div class="max-w-md">
             <label class="mb-1 block text-sm font-medium">{{ __('app.exercise') }}</label>
             <select wire:model.live="exerciseId"
-                    class="w-full rounded-lg border-gray-300 dark:border-white/10 dark:bg-white/5 py-2">
+                    class="w-full rounded-lg border border-gray-300 dark:border-white/10 bg-white text-gray-900 dark:bg-gray-800 dark:text-white dark:[color-scheme:dark] px-3 py-2">
                 @foreach ($this->exerciseOptions() as $id => $name)
                     <option value="{{ $id }}">{{ $name }}</option>
                 @endforeach
