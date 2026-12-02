@@ -76,16 +76,17 @@
                                             <span class="shrink-0 opacity-50" x-text="open ? '▲' : '▼'"></span>
                                         </button>
                                         <div x-show="open" x-cloak x-transition.opacity
-                                             class="fixed inset-0 z-50 flex flex-col bg-black/50 sm:items-center sm:justify-center sm:p-4"
+                                             class="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/50 sm:flex sm:items-center sm:justify-center sm:p-4"
                                              @click.self="open = false" @keydown.escape.window="open = false">
-                                            <div class="flex h-full w-full flex-col bg-white shadow-xl dark:bg-gray-800 sm:h-auto sm:max-h-[80vh] sm:max-w-md sm:rounded-2xl">
-                                                <div class="flex items-center gap-2 border-b border-gray-200 p-3 dark:border-white/10">
+                                            <div class="min-h-full w-full bg-white shadow-xl dark:bg-gray-800 sm:min-h-0 sm:max-h-[80vh] sm:max-w-md sm:overflow-hidden sm:rounded-2xl"
+                                                 @click.stop>
+                                                <div class="sticky top-0 z-10 flex items-center gap-2 border-b border-gray-200 bg-white p-3 dark:border-white/10 dark:bg-gray-800">
                                                     <input x-model="search" x-ref="search" type="text" placeholder="Caută exercițiu…"
                                                            class="flex-1 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-base text-gray-900 focus:ring-0 dark:border-white/10 dark:bg-gray-900 dark:text-white">
                                                     <button type="button" @click="open = false"
                                                             class="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-gray-500 dark:text-gray-300">Închide</button>
                                                 </div>
-                                                <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-1">
+                                                <div class="p-1 sm:max-h-[calc(80vh-69px)] sm:overflow-y-auto sm:overscroll-contain">
                                                     <template x-for="group in groups()" :key="group.name">
                                                         <div>
                                                             <div class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400" x-text="group.name"></div>
