@@ -69,18 +69,31 @@
                             @php($ex = $we->exercise)
                             <div class="p-4 space-y-2">
                                 <div class="flex items-start gap-2">
-                                    <select
-                                        x-on:change="$wire.selectExercise({{ $we->id }}, $event.target.value || null)"
-                                        class="flex-1 rounded-lg border border-gray-300 dark:border-white/10 bg-white text-gray-900 dark:bg-gray-800 dark:text-white dark:[color-scheme:dark] text-sm px-3 py-2">
-                                        <option value="">— alege exercițiu —</option>
-                                        @foreach ($this->exerciseOptions() as $groupName => $exercises)
-                                            <optgroup label="{{ $groupName }}">
-                                                @foreach ($exercises as $option)
-                                                    <option value="{{ $option->id }}" @selected($we->exercise_id === $option->id)>{{ $option->name }}</option>
-                                                @endforeach
-                                            </optgroup>
-                                        @endforeach
-                                    </select>
+                                    <div class="relative flex-1" x-data="exercisePicker({{ $we->id }}, @js($ex?->name))">
+                                        <button type="button" @click="toggle()"
+                                                class="flex w-full items-center justify-between gap-2 rounded-lg border border-gray-300 dark:border-white/10 bg-white text-gray-900 dark:bg-gray-800 dark:text-white px-3 py-2 text-left text-sm">
+                                            <span x-text="label || '— alege exercițiu —'" :class="label ? '' : 'text-gray-400'"></span>
+                                            <span class="shrink-0 opacity-50" x-text="open ? '▲' : '▼'"></span>
+                                        </button>
+                                        <div x-show="open" x-cloak x-transition.opacity @click.outside="open = false"
+                                             class="absolute z-30 mt-1 w-full overflow-hidden rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-gray-800 shadow-xl">
+                                            <input x-model="search" x-ref="search" type="text" placeholder="Caută exercițiu…"
+                                                   class="w-full border-0 border-b border-gray-200 dark:border-white/10 bg-transparent px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-0">
+                                            <div class="max-h-64 overflow-y-auto py-1">
+                                                <template x-for="group in groups()" :key="group.name">
+                                                    <div>
+                                                        <div class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400" x-text="group.name"></div>
+                                                        <template x-for="opt in group.items" :key="opt.id">
+                                                            <button type="button" @click="pick(opt)"
+                                                                    class="block w-full px-3 py-2 text-left text-sm text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-white/10"
+                                                                    x-text="opt.name"></button>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                                <div x-show="!groups().length" class="px-3 py-3 text-sm text-gray-400">Niciun rezultat</div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <button wire:click="removeSlot({{ $we->id }})"
                                             class="rounded-lg px-2 py-2 text-gray-400 hover:text-red-500" title="Șterge">✕</button>
                                 </div>
@@ -171,6 +184,44 @@
 
     @push('scripts')
         <script>
+            window.__exercises = @json($this->exercisePickerOptions());
+
+            function exercisePicker(workoutExerciseId, currentLabel) {
+                return {
+                    open: false,
+                    search: '',
+                    label: currentLabel || '',
+                    toggle() {
+                        this.open = !this.open;
+                        if (this.open) {
+                            this.search = '';
+                            this.$nextTick(() => this.$refs.search && this.$refs.search.focus());
+                        }
+                    },
+                    filtered() {
+                        const q = this.search.trim().toLowerCase();
+                        const all = window.__exercises || [];
+                        if (!q) return all;
+                        return all.filter((o) =>
+                            o.name.toLowerCase().includes(q) || o.group.toLowerCase().includes(q)
+                        );
+                    },
+                    groups() {
+                        const map = {};
+                        for (const o of this.filtered()) {
+                            (map[o.group] = map[o.group] || []).push(o);
+                        }
+                        return Object.keys(map).map((name) => ({ name, items: map[name] }));
+                    },
+                    pick(opt) {
+                        this.label = opt.name;
+                        this.open = false;
+                        this.search = '';
+                        this.$wire.selectExercise(workoutExerciseId, opt.id);
+                    },
+                };
+            }
+
             function restTimer() {
                 return {
                     running: false,

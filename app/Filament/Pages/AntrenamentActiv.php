@@ -357,14 +357,23 @@ class AntrenamentActiv extends Page
             ->where('type', 'next_workout')->where('status', 'done')->exists();
     }
 
-    public function exerciseOptions(): Collection
+    /**
+     * Flat, searchable list of active exercises for the client-side picker.
+     *
+     * @return array<int, array{id: int, name: string, group: string}>
+     */
+    public function exercisePickerOptions(): array
     {
-        // Grouped by muscle group for the native <select> (optgroup).
         return Exercise::active()
             ->with('muscleGroup')
             ->orderBy('name')
             ->get()
-            ->groupBy(fn ($e) => $e->muscleGroup?->name ?? '—');
+            ->map(fn (Exercise $e) => [
+                'id' => $e->id,
+                'name' => $e->name,
+                'group' => $e->muscleGroup?->name ?? '—',
+            ])
+            ->all();
     }
 
     public function lastPerformance(?int $exerciseId): ?string
