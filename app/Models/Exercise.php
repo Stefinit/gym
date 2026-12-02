@@ -27,6 +27,9 @@ class Exercise extends Model
         'is_unilateral',
         'video_url',
         'notes',
+        'technique',
+        'technique_svg',
+        'technique_generated_at',
         'is_active',
     ];
 
@@ -38,12 +41,35 @@ class Exercise extends Model
             'weight_increment_kg' => 'decimal:2',
             'is_unilateral' => 'boolean',
             'is_active' => 'boolean',
+            'technique_generated_at' => 'datetime',
         ];
     }
 
     public function muscleGroup(): BelongsTo
     {
         return $this->belongsTo(MuscleGroup::class);
+    }
+
+    /**
+     * The technique diagram, stripped of anything executable before it is
+     * rendered inline. The AI generator (and any manual edit) is untrusted
+     * input, so scripts, event handlers and javascript: URIs are removed.
+     */
+    public function techniqueSvgSafe(): ?string
+    {
+        $svg = $this->technique_svg;
+
+        if (! $svg || ! str_contains($svg, '<svg')) {
+            return null;
+        }
+
+        $svg = preg_replace('#<script\b[^>]*>.*?</script>#is', '', $svg);
+        $svg = preg_replace('#<foreignObject\b[^>]*>.*?</foreignObject>#is', '', $svg);
+        $svg = preg_replace('#\son\w+\s*=\s*"[^"]*"#i', '', $svg);
+        $svg = preg_replace("#\son\w+\s*=\s*'[^']*'#i", '', $svg);
+        $svg = preg_replace('#(?:href|xlink:href)\s*=\s*([\'"])\s*javascript:[^\'"]*\1#i', '', $svg);
+
+        return $svg;
     }
 
     public function secondaryMuscleGroups(): BelongsToMany

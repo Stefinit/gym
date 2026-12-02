@@ -103,6 +103,7 @@ return [
     'weekly_volume_by_group' => 'Volum săptămânal pe grupă musculară',
     'training_calendar' => 'Calendar antrenamente',
     'latest_prs' => 'Ultimele recorduri',
+    'technique' => 'Tehnică & aparat',
     'latest_ai' => 'Ultima recomandare AI',
     'comparison' => 'Stefan vs. Nicoleta',
 

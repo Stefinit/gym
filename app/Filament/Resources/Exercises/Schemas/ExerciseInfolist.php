@@ -28,6 +28,19 @@ class ExerciseInfolist
                         TextEntry::make('notes')->label(__('app.notes'))->columnSpanFull()->placeholder('—'),
                         TextEntry::make('video_url')->label(__('app.video_url'))->url(fn ($state) => $state)->openUrlInNewTab()->placeholder('—'),
                     ]),
+                Section::make(__('app.technique'))
+                    ->icon('heroicon-o-sparkles')
+                    ->visible(fn ($record) => filled($record->technique) || filled($record->technique_svg))
+                    ->components([
+                        ViewEntry::make('technique_view')
+                            ->hiddenLabel()
+                            ->view('filament.infolists.exercise-technique')
+                            ->state(fn ($record) => [
+                                'svg' => $record->techniqueSvgSafe(),
+                                'cues' => $record->technique,
+                                'generated_at' => $record->technique_generated_at,
+                            ]),
+                    ]),
                 Section::make(__('app.latest_prs'))
                     ->components([
                         ViewEntry::make('stats')
