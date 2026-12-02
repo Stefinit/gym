@@ -21,7 +21,6 @@ class ExerciseSetFactory extends Factory
             'reps' => 10,
             'weight_kg' => 12.5,
             'duration_seconds' => null,
-            'rpe' => 7,
             'is_warmup' => false,
             'completed' => true,
         ];

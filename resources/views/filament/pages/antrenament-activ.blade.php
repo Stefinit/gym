@@ -143,11 +143,6 @@
                                                 <span class="text-xs text-gray-400">s</span>
                                             @endif
 
-                                            <input type="number" inputmode="numeric" min="1" max="10"
-                                                   wire:model.blur="sets.{{ $set->id }}.rpe"
-                                                   placeholder="RPE"
-                                                   class="w-16 rounded-lg border border-gray-300 dark:border-white/10 bg-white text-gray-900 dark:bg-gray-800 dark:text-white text-center py-2 text-xs">
-
                                             <button wire:click="completeSet({{ $set->id }})"
                                                     class="ml-auto flex h-10 w-10 items-center justify-center rounded-full text-lg transition
                                                            {{ $set->completed ? 'bg-green-500 text-white' : 'bg-gray-100 dark:bg-white/10 text-gray-400' }}">

@@ -31,7 +31,7 @@ class AntrenamentActiv extends Page
 
     public ?int $workoutId = null;
 
-    /** @var array<int, array{reps: ?string, weight: ?string, duration: ?string, rpe: ?string}> */
+    /** @var array<int, array{reps: ?string, weight: ?string, duration: ?string}> */
     public array $sets = [];
 
     /** @var array<int, ?int> */
@@ -83,7 +83,6 @@ class AntrenamentActiv extends Page
                         'reps' => $set->reps,
                         'weight' => $set->weight_kg !== null ? (float) $set->weight_kg : null,
                         'duration' => $set->duration_seconds,
-                        'rpe' => $set->rpe,
                     ];
                 }
             }
@@ -243,7 +242,6 @@ class AntrenamentActiv extends Page
             'reps' => $data['reps'] !== '' && $data['reps'] !== null ? (int) $data['reps'] : null,
             'weight_kg' => $data['weight'] !== '' && $data['weight'] !== null ? (float) $data['weight'] : null,
             'duration_seconds' => ($data['duration'] ?? null) !== '' && ($data['duration'] ?? null) !== null ? (int) $data['duration'] : null,
-            'rpe' => ($data['rpe'] ?? null) !== '' && ($data['rpe'] ?? null) !== null ? (int) $data['rpe'] : null,
         ]);
     }
 

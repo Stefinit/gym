@@ -61,7 +61,7 @@ class GymCoach
                     'group' => $we->exercise?->muscleGroup?->name,
                     'target' => $we->target_reps ? $we->target_reps.'x'.$we->target_weight_kg : null,
                     'sets' => $we->sets->where('completed', true)->where('is_warmup', false)
-                        ->map(fn ($s) => [$s->reps, $s->weight_kg ? (float) $s->weight_kg : null, $s->rpe])
+                        ->map(fn ($s) => [$s->reps, $s->weight_kg ? (float) $s->weight_kg : null])
                         ->values(),
                 ])->values(),
             ])->values(),

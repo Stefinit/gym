@@ -154,7 +154,6 @@ class DemoWorkoutSeeder extends Seeder
                         'reps' => $isTime ? null : random_int(9, 12),
                         'weight_kg' => $weight,
                         'duration_seconds' => $isTime ? 30 + $weekNo * 5 : null,
-                        'rpe' => random_int(6, 9),
                         'is_warmup' => false,
                         'completed' => true,
                     ]);

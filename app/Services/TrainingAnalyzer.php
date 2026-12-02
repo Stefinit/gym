@@ -172,9 +172,9 @@ class TrainingAnalyzer
     }
 
     /**
-     * Rule-based progression candidates: exercises where all working sets hit
-     * the target reps at the same weight with RPE <= 8 across the last 2
-     * sessions. Returns a suggestion to add one weight increment.
+     * Rule-based progression candidates: exercises where the working sets hit
+     * the target reps at the same weight across the last 2 sessions. Returns a
+     * suggestion to add one weight increment.
      *
      * @return Collection<int, array<string, mixed>>
      */
@@ -232,11 +232,10 @@ class TrainingAnalyzer
 
             $topWeight = max($topWeight, (float) $working->max('weight_kg'));
 
-            // Require target reps hit (>=) and low/moderate effort.
-            $allLowRpe = $working->every(fn (ExerciseSet $s) => $s->rpe === null || $s->rpe <= 8);
+            // Require target reps hit (>=) across the session.
             $hitReps = $working->contains(fn (ExerciseSet $s) => $s->reps >= 10);
 
-            if (! ($allLowRpe && $hitReps)) {
+            if (! $hitReps) {
                 $readyToProgress = false;
                 break;
             }
@@ -254,7 +253,7 @@ class TrainingAnalyzer
             'current_weight' => round($topWeight, 2),
             'suggested_weight' => round($topWeight + $increment, 2),
             'action' => 'increase',
-            'reason' => 'Toate seriile la țintă cu RPE ≤ 8 în ultimele 2 sesiuni.',
+            'reason' => 'Ai atins repetările țintă la aceeași greutate în ultimele 2 sesiuni.',
         ];
     }
 
@@ -408,7 +407,7 @@ class TrainingAnalyzer
                                 's' => $we->sets
                                     ->where('completed', true)
                                     ->where('is_warmup', false)
-                                    ->map(fn ($s) => trim(($s->reps ?? '0').'x'.($s->weight_kg ? $this->trimKg((float) $s->weight_kg) : ($s->duration_seconds ? $s->duration_seconds.'s' : 'bw')).($s->rpe ? '@rpe'.$s->rpe : '')))
+                                    ->map(fn ($s) => trim(($s->reps ?? '0').'x'.($s->weight_kg ? $this->trimKg((float) $s->weight_kg) : ($s->duration_seconds ? $s->duration_seconds.'s' : 'bw'))))
                                     ->values(),
                             ];
                         })->values(),

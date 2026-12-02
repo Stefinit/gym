@@ -49,7 +49,6 @@ return [
     'target_weight' => 'Greutate țintă (kg)',
     'planned_rounds' => 'Runde planificate',
     'rest_seconds' => 'Pauză (secunde)',
-    'rpe' => 'Cât de greu a fost (RPE)',
     'warmup' => 'Încălzire',
     'set' => 'Serie',
 

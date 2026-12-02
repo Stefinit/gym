@@ -61,7 +61,6 @@ return new class extends Migration
             $table->unsignedInteger('reps')->nullable();
             $table->decimal('weight_kg', 6, 2)->nullable();
             $table->unsignedInteger('duration_seconds')->nullable();
-            $table->unsignedTinyInteger('rpe')->nullable();
             $table->boolean('is_warmup')->default(false);
             $table->boolean('completed')->default(false);
             $table->timestamps();

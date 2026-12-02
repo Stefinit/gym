@@ -25,7 +25,7 @@ class WorkoutExportController extends Controller
 
             fputcsv($out, [
                 'data', 'stare', 'bloc', 'tip_bloc', 'exercitiu', 'grupa_musculara',
-                'serie', 'repetari', 'greutate_kg', 'durata_sec', 'rpe', 'incalzire', 'finalizat',
+                'serie', 'repetari', 'greutate_kg', 'durata_sec', 'incalzire', 'finalizat',
             ]);
 
             Workout::query()
@@ -48,7 +48,6 @@ class WorkoutExportController extends Controller
                                         $set->reps,
                                         $set->weight_kg,
                                         $set->duration_seconds,
-                                        $set->rpe,
                                         $set->is_warmup ? '1' : '0',
                                         $set->completed ? '1' : '0',
                                     ]);

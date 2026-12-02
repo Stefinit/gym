@@ -14,7 +14,7 @@ use App\Services\TrainingAnalyzer;
 /**
  * Build a completed workout with one exercise and the given sets.
  *
- * @param  array<int, array{reps:int, weight:float, rpe?:int}>  $sets
+ * @param  array<int, array{reps:int, weight:float}>  $sets
  */
 function loggedExercise(User $user, Exercise $exercise, array $sets, string $date): WorkoutExercise
 {
@@ -27,7 +27,6 @@ function loggedExercise(User $user, Exercise $exercise, array $sets, string $dat
             'set_number' => $i + 1,
             'reps' => $s['reps'],
             'weight_kg' => $s['weight'],
-            'rpe' => $s['rpe'] ?? 7,
             'completed' => true,
             'is_warmup' => false,
         ]);
@@ -73,8 +72,8 @@ it('flags a progression candidate after two easy sessions at target reps', funct
 
     foreach ([now()->subDays(7), now()->subDays(3)] as $date) {
         loggedExercise($user, $exercise, [
-            ['reps' => 12, 'weight' => 20, 'rpe' => 7],
-            ['reps' => 12, 'weight' => 20, 'rpe' => 8],
+            ['reps' => 12, 'weight' => 20],
+            ['reps' => 12, 'weight' => 20],
         ], $date->toDateString());
     }
 
@@ -85,13 +84,13 @@ it('flags a progression candidate after two easy sessions at target reps', funct
         ->and($candidate['suggested_weight'])->toBe(22.5);
 });
 
-it('does not flag progression when effort is high', function () {
+it('does not flag progression when target reps are not reached', function () {
     $user = User::factory()->create();
     $exercise = Exercise::factory()->create();
 
     foreach ([now()->subDays(7), now()->subDays(3)] as $date) {
         loggedExercise($user, $exercise, [
-            ['reps' => 10, 'weight' => 20, 'rpe' => 10],
+            ['reps' => 8, 'weight' => 20],
         ], $date->toDateString());
     }
 

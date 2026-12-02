@@ -18,7 +18,6 @@ class ExerciseSet extends Model
         'reps',
         'weight_kg',
         'duration_seconds',
-        'rpe',
         'is_warmup',
         'completed',
     ];
@@ -30,7 +29,6 @@ class ExerciseSet extends Model
             'reps' => 'integer',
             'weight_kg' => 'decimal:2',
             'duration_seconds' => 'integer',
-            'rpe' => 'integer',
             'is_warmup' => 'boolean',
             'completed' => 'boolean',
         ];

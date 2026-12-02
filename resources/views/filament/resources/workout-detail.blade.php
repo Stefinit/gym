@@ -28,8 +28,7 @@
                                 @forelse ($we->sets->where('completed', true) as $set)
                                     <span class="text-sm rounded-md bg-gray-100 dark:bg-white/10 px-2 py-1 {{ $set->is_warmup ? 'opacity-60' : '' }}">
                                         {{ $set->reps }}@if($set->weight_kg)×{{ $trim($set->weight_kg) }}kg @elseif($set->duration_seconds){{ $set->duration_seconds }}s @endif
-                                        @if($set->rpe)<span class="opacity-50">· RPE {{ $set->rpe }}</span>@endif
-                                    </span>
+                                                                            </span>
                                 @empty
                                     <span class="text-sm text-gray-400">{{ __('app.no_data') }}</span>
                                 @endforelse
