@@ -36,7 +36,10 @@ it('renders the dashboard with a bit of history', function () {
     $we = WorkoutExercise::factory()->for($block, 'block')->for($exercise)->create();
     ExerciseSet::factory()->for($we)->create(['reps' => 10, 'weight_kg' => 40]);
 
-    actingAs($this->user)->get('/')->assertSuccessful();
+    actingAs($this->user)->get('/')
+        ->assertSuccessful()
+        ->assertSee('manifest.webmanifest', false)
+        ->assertSee('/sw.js', false);
 });
 
 it('renders every main panel page', function () {
