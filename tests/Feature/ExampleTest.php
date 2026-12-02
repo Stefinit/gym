@@ -1,19 +1,15 @@
 <?php
 
-namespace Tests\Feature;
+use App\Models\User;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+use function Pest\Laravel\actingAs;
 
-class ExampleTest extends TestCase
-{
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
-    {
-        $response = $this->get('/');
+it('redirects guests from the root panel to the login page', function () {
+    $this->get('/')->assertRedirect('/login');
+});
 
-        $response->assertStatus(200);
-    }
-}
+it('lets an authenticated user reach the dashboard at the root path', function () {
+    actingAs(User::factory()->create())
+        ->get('/')
+        ->assertSuccessful();
+});

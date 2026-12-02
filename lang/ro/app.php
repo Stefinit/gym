@@ -64,6 +64,7 @@ return [
     'new_password_confirmation' => 'Confirmă parola nouă',
     'leave_blank_password' => 'Lasă gol pentru a păstra parola actuală.',
     'saved' => 'Salvat.',
+    'save' => 'Salvează',
 
     // Active workout
     'active_workout' => 'Antrenament activ',

@@ -2,6 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// The Filament "app" panel is mounted at the root path ("/"), so it owns the
+// home route (its dashboard, or the login page when unauthenticated).
+// No additional web routes are defined here.
