@@ -16,13 +16,14 @@ dark mode, Romanian throughout. It installs as a PWA on the home screen.
 
 - PHP **8.3+** with extensions: `pdo_mysql`, `mbstring`, `bcmath`, `intl`, `gd`, `zip`, `curl`, `openssl`, `dom`.
 - **MySQL 8** (database name `gym` by default).
-- Composer 2, Node is **not required** (Filament ships compiled assets).
+- Composer 2 and **Node 20+** (the app uses a custom Filament theme built with Vite).
 
 ## 2. Install
 
 ```bash
 # 1. Dependencies
 composer install
+npm install && npm run build      # builds the custom Filament theme (required)
 
 # 2. Environment
 cp .env.example .env
@@ -136,6 +137,7 @@ Production checklist:
 
 ```bash
 composer install --no-dev --optimize-autoloader   # also publishes Filament assets
+npm ci && npm run build                            # build the custom Filament theme
 php artisan migrate --force
 php artisan storage:link
 php artisan config:cache && php artisan route:cache && php artisan filament:optimize
