@@ -10,7 +10,9 @@ use App\Models\Exercise;
 use App\Models\User;
 use App\Models\Workout;
 use App\Services\TrainingAnalyzer;
+use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Str;
 use Throwable;
 
 class GymCoach
@@ -120,12 +122,30 @@ class GymCoach
                 AiType::WeeklyReport => $this->generateText($rec, $this->weeklyReportPrompt($rec)),
                 AiType::Chat => $this->generateChat($rec),
             };
+
+            $this->notify($rec);
         } catch (Throwable $e) {
             $rec->forceFill([
                 'status' => AiStatus::Failed,
                 'error' => $e->getMessage(),
             ])->save();
         }
+    }
+
+    /**
+     * Send a Filament database notification for the review / weekly report.
+     */
+    protected function notify(AiRecommendation $rec): void
+    {
+        if (! in_array($rec->type, [AiType::PostWorkoutReview, AiType::WeeklyReport], true)) {
+            return;
+        }
+
+        Notification::make()
+            ->title($rec->type->getLabel())
+            ->body(Str::limit(strip_tags((string) $rec->response_text), 160))
+            ->icon('heroicon-o-sparkles')
+            ->sendToDatabase($rec->user);
     }
 
     // ----- Internals -----

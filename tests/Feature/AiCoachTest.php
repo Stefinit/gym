@@ -115,3 +115,13 @@ it('reports disabled when no API key is configured', function () {
 
     expect(app(GymCoach::class)->enabled())->toBeFalse();
 });
+
+it('sends a database notification when the weekly report is ready', function () {
+    $user = User::factory()->create();
+    fakeTextResponse("## Rezumat\nSăptămână bună.");
+
+    $rec = app(GymCoach::class)->requestWeeklyReport($user)->refresh();
+
+    expect($rec->status->value)->toBe('done')
+        ->and($user->notifications()->count())->toBe(1);
+});

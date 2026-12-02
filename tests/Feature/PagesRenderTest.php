@@ -64,3 +64,15 @@ it('loads muscle groups and exercises from the seeders', function () {
     expect(MuscleGroup::count())->toBe(10)
         ->and(Exercise::count())->toBe(50);
 });
+
+it('exports the user workouts as CSV', function () {
+    $exercise = Exercise::first();
+    $workout = Workout::factory()->for($this->user)->create();
+    $block = WorkoutBlock::factory()->for($workout)->create();
+    $we = WorkoutExercise::factory()->for($block, 'block')->for($exercise)->create();
+    ExerciseSet::factory()->for($we)->create(['reps' => 10, 'weight_kg' => 40]);
+
+    $response = actingAs($this->user)->get(route('export.workouts'));
+    $response->assertSuccessful();
+    expect($response->headers->get('content-type'))->toContain('text/csv');
+});
