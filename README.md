@@ -30,7 +30,12 @@ php artisan key:generate
 
 # 3. Point .env at your MySQL database (see keys below), then:
 php artisan migrate --seed      # creates muscle groups, exercises, and the 2 users
+php artisan storage:link
 ```
+
+> Filament's compiled CSS/JS are published automatically by `composer install`
+> (a `post-autoload-dump` hook runs `php artisan filament:assets`). If the UI
+> ever looks unstyled, run `php artisan filament:assets` manually.
 
 `migrate --seed` runs:
 - `MuscleGroupSeeder` — 10 muscle groups (Romanian).
@@ -130,8 +135,9 @@ server {
 Production checklist:
 
 ```bash
-composer install --no-dev --optimize-autoloader
+composer install --no-dev --optimize-autoloader   # also publishes Filament assets
 php artisan migrate --force
+php artisan storage:link
 php artisan config:cache && php artisan route:cache && php artisan filament:optimize
 # Run `php artisan queue:work` under a supervisor (systemd / supervisord),
 # and add the scheduler cron from section 4.
