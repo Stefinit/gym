@@ -9,7 +9,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
-use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
@@ -22,6 +22,11 @@ class ExercisesTable
         return $table
             ->defaultSort('name')
             ->columns([
+                ImageColumn::make('image')
+                    ->label('')
+                    ->getStateUsing(fn ($record) => $record->image_path ? route('exercise.image', $record) : null)
+                    ->square()
+                    ->size(44),
                 TextColumn::make('name')
                     ->label(__('app.name'))
                     ->searchable()
@@ -34,13 +39,6 @@ class ExercisesTable
                 TextColumn::make('equipment')
                     ->label(__('app.equipment'))
                     ->badge(),
-                TextColumn::make('measurement')
-                    ->label(__('app.measurement'))
-                    ->badge()
-                    ->toggleable(),
-                IconColumn::make('is_active')
-                    ->label(__('app.is_active'))
-                    ->boolean(),
             ])
             ->filters([
                 SelectFilter::make('muscle_group_id')
