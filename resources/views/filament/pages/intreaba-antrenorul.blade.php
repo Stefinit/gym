@@ -40,7 +40,7 @@
                 <input type="text" wire:model="question"
                        placeholder="De ce nu progresez la împins?"
                        @disabled($pendingId)
-                       class="flex-1 rounded-xl border-gray-300 dark:border-white/10 dark:bg-white/5 py-2.5">
+                       class="flex-1 rounded-xl border-gray-300 dark:border-white/10 dark:bg-white/5 px-4 py-2.5">
                 <x-filament::button type="submit" :disabled="(bool) $pendingId" icon="heroicon-o-paper-airplane">
                     Trimite
                 </x-filament::button>
